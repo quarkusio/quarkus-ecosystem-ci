@@ -1,10 +1,10 @@
-timestamp: 2026-12-03_21-20-21
+timestamp: 2026-12-04_21-18-08
 issues:
   latestCommit: "215"
   repo: mcollovati/quarkus-hilla
 quarkus:
   version: 999-SNAPSHOT
-  sha: b8562e5febff305a1020c240d9358afb4605cf8d
+  sha: ffc3bce5eb4683919236aee113e73d05661f1fbd
 alternatives:
   2.x:
     issue: 216
