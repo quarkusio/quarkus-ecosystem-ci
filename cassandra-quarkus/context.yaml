@@ -1,7 +1,7 @@
-timestamp: 2026-12-04_21-01-15
+timestamp: 2026-12-07_21-01-06
 issues:
   latestCommit: "9183"
   repo: quarkusio/quarkus
 quarkus:
   version: 999-SNAPSHOT
-  sha: ffc3bce5eb4683919236aee113e73d05661f1fbd
+  sha: 35d191c761f55907b6c1bf4e32a1fe30bedff053
