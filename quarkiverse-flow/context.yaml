@@ -1,11 +1,11 @@
-timestamp: 2026-12-04_21-05-47
+timestamp: 2026-12-07_21-06-12
 issues:
   latestCommit: "359"
   repo: quarkiverse/quarkiverse
 quarkus:
   version: 999-SNAPSHOT
-  sha: ffc3bce5eb4683919236aee113e73d05661f1fbd
+  sha: 35d191c761f55907b6c1bf4e32a1fe30bedff053
 alternatives:
-  '3.33':
-    issue: 395
-    quarkusBranch: '3.33'
+  '3.40':
+    issue: 484
+    quarkusBranch: '3.40'
