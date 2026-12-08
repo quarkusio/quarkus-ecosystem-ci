@@ -13,8 +13,11 @@ else
     ISSUE_NUM=$(yq e ".alternatives.\"${ALTERNATIVE}\".issue" ${ECOSYSTEM_CI_REPO_FILE})
     QUARKUS_BRANCH=$(yq e ".alternatives.\"${ALTERNATIVE}\".quarkusBranch" ${ECOSYSTEM_CI_REPO_FILE})
   else
-    # If the requested alternative does not exist, use it as the target branch and reuse issue number
-    ISSUE_NUM=$(yq e '.issues.latestCommit' ${ECOSYSTEM_CI_REPO_FILE})
+    # If the requested alternative does not exist, use it as the target branch but don't report the results:
+    # reporting them in the issue of the main build would mix up two builds,
+    # e.g. a success on an LTS branch would close the issue of a failing main build
+    echo "Alternative '${ALTERNATIVE}' is not declared in info.yaml: its results won't be reported in an issue"
+    ISSUE_NUM=""
     QUARKUS_BRANCH=$ALTERNATIVE;
   fi
 fi
@@ -61,7 +64,9 @@ else
     echo "Quarkus built successfully"
   else
     echo "Failed to build Quarkus"
-    jbang ecosystem-ci/quarkus-ecosystem-issue.java token="${ECOSYSTEM_CI_TOKEN}" status="failure" issueRepo="${ISSUE_REPO}" issueNumber="${ISSUE_NUM}" thisRepo="${GITHUB_REPOSITORY}" runId="${GITHUB_RUN_ID}" quarkusSha="${QUARKUS_SHA}" builtFromSource="${QUARKUS_BUILT_FROM_SOURCE}" quarkusBranch="${QUARKUS_BRANCH:-main}" quarkusVersion="${QUARKUS_VERSION}"
+    if [[ -n "${ISSUE_NUM}" ]]; then
+      jbang ecosystem-ci/quarkus-ecosystem-issue.java token="${ECOSYSTEM_CI_TOKEN}" status="failure" issueRepo="${ISSUE_REPO}" issueNumber="${ISSUE_NUM}" thisRepo="${GITHUB_REPOSITORY}" runId="${GITHUB_RUN_ID}" quarkusSha="${QUARKUS_SHA}" builtFromSource="${QUARKUS_BUILT_FROM_SOURCE}" quarkusBranch="${QUARKUS_BRANCH:-main}" quarkusVersion="${QUARKUS_VERSION}"
+    fi
     exit 1
   fi
 
@@ -129,11 +134,13 @@ fi
 echo "Deleting SNAPSHOT artifacts from local Maven repository to save space"
 find ~/.m2 -name \*-SNAPSHOT -type d -exec rm -rf {} +
 
-echo "Attempting to report results"
+if [[ -n "${ISSUE_NUM}" ]]; then
+  echo "Attempting to report results"
 
-jbang .github/quarkus-ecosystem-issue.java token="${ECOSYSTEM_CI_TOKEN}" status="${TEST_STATUS}" issueRepo="${ISSUE_REPO}" issueNumber="${ISSUE_NUM}" thisRepo="${GITHUB_REPOSITORY}" runId="${GITHUB_RUN_ID}" quarkusSha="${QUARKUS_SHA}" projectSha="${PROJECT_SHA}" builtFromSource="${QUARKUS_BUILT_FROM_SOURCE}" quarkusBranch="${QUARKUS_BRANCH:-main}" quarkusVersion="${QUARKUS_VERSION}"
+  jbang .github/quarkus-ecosystem-issue.java token="${ECOSYSTEM_CI_TOKEN}" status="${TEST_STATUS}" issueRepo="${ISSUE_REPO}" issueNumber="${ISSUE_NUM}" thisRepo="${GITHUB_REPOSITORY}" runId="${GITHUB_RUN_ID}" quarkusSha="${QUARKUS_SHA}" projectSha="${PROJECT_SHA}" builtFromSource="${QUARKUS_BUILT_FROM_SOURCE}" quarkusBranch="${QUARKUS_BRANCH:-main}" quarkusVersion="${QUARKUS_VERSION}"
 
-echo "Report completed"
+  echo "Report completed"
+fi
 
 if [[ ${TEST_STATUS} != "success" ]]; then
   exit 1
