@@ -48,6 +48,16 @@ fi
 QUARKUS_VERSION=$(tar -tzf /tmp/maven-repo.tar.gz | grep 'io/quarkus/quarkus-core/[^/]' | head -1 | sed 's|.*/quarkus-core/\([^/]*\)/.*|\1|')
 echo "QUARKUS_VERSION=${QUARKUS_VERSION}" > /tmp/quarkus-env
 
+# Record the Quarkus commit the snapshot was actually built from, as it may differ from the one in context.yaml
+# (and there is none in context.yaml for alternatives). The release description contains a link to it.
+QUARKUS_SHA=$(gh release view "${TAG}" --repo "${QUARKUS_SNAPSHOT_REPO}" --json body --jq .body \
+  | grep -o 'quarkusio/quarkus/tree/[0-9a-f]\{40\}' | head -n 1 | cut -d/ -f4)
+if [ -n "${QUARKUS_SHA}" ]; then
+  echo "QUARKUS_SHA=${QUARKUS_SHA}" >> /tmp/quarkus-env
+else
+  echo "Warning: unable to find the Quarkus commit '${TAG}' was built from"
+fi
+
 mkdir -p ~/.m2/repository
 tar -xzf /tmp/maven-repo.tar.gz -C ~/.m2/repository
 rm -f /tmp/maven-repo.tar.gz
