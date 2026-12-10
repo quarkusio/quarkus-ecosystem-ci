@@ -1,6 +1,6 @@
-timestamp: 2026-12-08_21-18-05
+timestamp: 2026-12-10_21-20-08
 issues:
   latestCommit: "59041"
   repo: quarkusio/quarkus
 quarkus:
-  sha: dfdcc39d97d169b5c78cc9753f3b1c5b335076a8
+  sha: cb5c60f7264762c1902697bc7c9962207574ecda
