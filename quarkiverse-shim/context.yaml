@@ -1,6 +1,6 @@
-timestamp: 2026-12-11_21-16-58
+timestamp: 2026-12-14_21-16-30
 issues:
   latestCommit: "409"
   repo: quarkiverse/quarkiverse
 quarkus:
-  sha: 6a1395afc4685643978898d13ce17ed1b2231014
+  sha: 75f85f790915e7e07521af22b32f77c6fe5441f6
