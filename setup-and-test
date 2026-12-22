@@ -65,7 +65,7 @@ else
   else
     echo "Failed to build Quarkus"
     if [[ -n "${ISSUE_NUM}" ]]; then
-      jbang ecosystem-ci/quarkus-ecosystem-issue.java token="${ECOSYSTEM_CI_TOKEN}" status="failure" issueRepo="${ISSUE_REPO}" issueNumber="${ISSUE_NUM}" thisRepo="${GITHUB_REPOSITORY}" runId="${GITHUB_RUN_ID}" quarkusSha="${QUARKUS_SHA}" builtFromSource="${QUARKUS_BUILT_FROM_SOURCE}" quarkusBranch="${QUARKUS_BRANCH:-main}" quarkusVersion="${QUARKUS_VERSION}"
+      jbang --repos 'google=https://maven-central.storage-download.googleapis.com/maven2/' --repos 'mavencentral' ecosystem-ci/quarkus-ecosystem-issue.java token="${ECOSYSTEM_CI_TOKEN}" status="failure" issueRepo="${ISSUE_REPO}" issueNumber="${ISSUE_NUM}" thisRepo="${GITHUB_REPOSITORY}" runId="${GITHUB_RUN_ID}" quarkusSha="${QUARKUS_SHA}" builtFromSource="${QUARKUS_BUILT_FROM_SOURCE}" quarkusBranch="${QUARKUS_BRANCH:-main}" quarkusVersion="${QUARKUS_VERSION}"
     fi
     exit 1
   fi
@@ -137,7 +137,7 @@ find ~/.m2 -name \*-SNAPSHOT -type d -exec rm -rf {} +
 if [[ -n "${ISSUE_NUM}" ]]; then
   echo "Attempting to report results"
 
-  jbang .github/quarkus-ecosystem-issue.java token="${ECOSYSTEM_CI_TOKEN}" status="${TEST_STATUS}" issueRepo="${ISSUE_REPO}" issueNumber="${ISSUE_NUM}" thisRepo="${GITHUB_REPOSITORY}" runId="${GITHUB_RUN_ID}" quarkusSha="${QUARKUS_SHA}" projectSha="${PROJECT_SHA}" builtFromSource="${QUARKUS_BUILT_FROM_SOURCE}" quarkusBranch="${QUARKUS_BRANCH:-main}" quarkusVersion="${QUARKUS_VERSION}"
+  jbang --repos 'google=https://maven-central.storage-download.googleapis.com/maven2/' --repos 'mavencentral' .github/quarkus-ecosystem-issue.java token="${ECOSYSTEM_CI_TOKEN}" status="${TEST_STATUS}" issueRepo="${ISSUE_REPO}" issueNumber="${ISSUE_NUM}" thisRepo="${GITHUB_REPOSITORY}" runId="${GITHUB_RUN_ID}" quarkusSha="${QUARKUS_SHA}" projectSha="${PROJECT_SHA}" builtFromSource="${QUARKUS_BUILT_FROM_SOURCE}" quarkusBranch="${QUARKUS_BRANCH:-main}" quarkusVersion="${QUARKUS_VERSION}"
 
   echo "Report completed"
 fi
