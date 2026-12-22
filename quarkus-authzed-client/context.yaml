@@ -1,0 +1,6 @@
+timestamp: 2026-12-22_21-21-09
+issues:
+  latestCommit: "523"
+  repo: quarkiverse/quarkiverse
+quarkus:
+  sha: 07da3b178a8aceaea4485fc31d311eba49e94d39
