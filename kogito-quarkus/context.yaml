@@ -1,10 +1,10 @@
-timestamp: 2026-12-22_21-01-49
+timestamp: 2026-12-23_21-02-00
 issues:
   latestCommit: "12486"
   repo: quarkusio/quarkus
 quarkus:
   version: 999-SNAPSHOT
-  sha: 07da3b178a8aceaea4485fc31d311eba49e94d39
+  sha: 5749bc7ef42ac7e11f7e785599a4a378b3ef418a
 alternatives:
   lts:
     issue: 14860 # this is the number of the issue for LTS check
