@@ -1,7 +1,7 @@
-timestamp: 2026-12-29_21-07-11
+timestamp: 2026-12-31_21-06-10
 issues:
   latestCommit: "44"
   repo: quarkiverse/quarkiverse
 quarkus:
   version: 999-SNAPSHOT
-  sha: e287177830b238d570d5f4f9172e476e92e54ca0
+  sha: 388550513673af15d1cce079abbf1f7f881a7ad2
